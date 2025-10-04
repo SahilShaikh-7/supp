@@ -1,0 +1,623 @@
+{
+  "skus": [
+    {
+      "id": "SKU001",
+      "name": "Electronics Product 1",
+      "cost": 33.13,
+      "leadtime": 15
+    },
+    {
+      "id": "SKU002",
+      "name": "Home & Garden Product 2",
+      "cost": 97.54,
+      "leadtime": 10
+    },
+    {
+      "id": "SKU003",
+      "name": "Office Supplies Product 3",
+      "cost": 53.26,
+      "leadtime": 20
+    },
+    {
+      "id": "SKU004",
+      "name": "Electronics Product 4",
+      "cost": 34.68,
+      "leadtime": 13
+    },
+    {
+      "id": "SKU005",
+      "name": "Home & Garden Product 5",
+      "cost": 189.24,
+      "leadtime": 7
+    },
+    {
+      "id": "SKU006",
+      "name": "Office Supplies Product 6",
+      "cost": 89.62,
+      "leadtime": 27
+    },
+    {
+      "id": "SKU007",
+      "name": "Office Supplies Product 7",
+      "cost": 161.34,
+      "leadtime": 21
+    },
+    {
+      "id": "SKU008",
+      "name": "Office Supplies Product 8",
+      "cost": 115.41,
+      "leadtime": 7
+    },
+    {
+      "id": "SKU009",
+      "name": "Home & Garden Product 9",
+      "cost": 251.9,
+      "leadtime": 17
+    },
+    {
+      "id": "SKU010",
+      "name": "Automotive Product 10",
+      "cost": 75.53,
+      "leadtime": 17
+    }
+  ],
+  "sales": [
+    {
+      "date": "2024-10-27",
+      "skuid": "SKU010",
+      "quantity": 54
+    },
+    {
+      "date": "2024-10-28",
+      "skuid": "SKU010",
+      "quantity": 112
+    },
+    {
+      "date": "2024-10-29",
+      "skuid": "SKU010",
+      "quantity": 134
+    },
+    {
+      "date": "2024-10-30",
+      "skuid": "SKU010",
+      "quantity": 65
+    },
+    {
+      "date": "2024-11-01",
+      "skuid": "SKU010",
+      "quantity": 105
+    },
+    {
+      "date": "2024-11-02",
+      "skuid": "SKU010",
+      "quantity": 81
+    },
+    {
+      "date": "2024-11-03",
+      "skuid": "SKU010",
+      "quantity": 32
+    },
+    {
+      "date": "2024-11-05",
+      "skuid": "SKU010",
+      "quantity": 112
+    },
+    {
+      "date": "2024-11-06",
+      "skuid": "SKU010",
+      "quantity": 111
+    },
+    {
+      "date": "2024-11-09",
+      "skuid": "SKU010",
+      "quantity": 53
+    },
+    {
+      "date": "2024-11-10",
+      "skuid": "SKU010",
+      "quantity": 72
+    },
+    {
+      "date": "2024-11-11",
+      "skuid": "SKU010",
+      "quantity": 117
+    },
+    {
+      "date": "2024-11-14",
+      "skuid": "SKU010",
+      "quantity": 55
+    },
+    {
+      "date": "2024-11-16",
+      "skuid": "SKU010",
+      "quantity": 41
+    },
+    {
+      "date": "2024-11-19",
+      "skuid": "SKU010",
+      "quantity": 65
+    },
+    {
+      "date": "2024-11-20",
+      "skuid": "SKU010",
+      "quantity": 115
+    },
+    {
+      "date": "2024-11-22",
+      "skuid": "SKU010",
+      "quantity": 156
+    },
+    {
+      "date": "2024-11-23",
+      "skuid": "SKU010",
+      "quantity": 86
+    },
+    {
+      "date": "2024-11-25",
+      "skuid": "SKU010",
+      "quantity": 135
+    },
+    {
+      "date": "2024-11-27",
+      "skuid": "SKU010",
+      "quantity": 93
+    },
+    {
+      "date": "2024-11-28",
+      "skuid": "SKU010",
+      "quantity": 133
+    },
+    {
+      "date": "2024-11-30",
+      "skuid": "SKU010",
+      "quantity": 51
+    },
+    {
+      "date": "2024-12-03",
+      "skuid": "SKU010",
+      "quantity": 165
+    },
+    {
+      "date": "2024-12-04",
+      "skuid": "SKU010",
+      "quantity": 130
+    },
+    {
+      "date": "2024-12-06",
+      "skuid": "SKU010",
+      "quantity": 110
+    },
+    {
+      "date": "2024-12-08",
+      "skuid": "SKU010",
+      "quantity": 33
+    },
+    {
+      "date": "2024-12-09",
+      "skuid": "SKU010",
+      "quantity": 166
+    },
+    {
+      "date": "2024-12-11",
+      "skuid": "SKU010",
+      "quantity": 166
+    },
+    {
+      "date": "2024-12-14",
+      "skuid": "SKU010",
+      "quantity": 90
+    },
+    {
+      "date": "2024-12-16",
+      "skuid": "SKU010",
+      "quantity": 104
+    },
+    {
+      "date": "2024-12-17",
+      "skuid": "SKU010",
+      "quantity": 71
+    },
+    {
+      "date": "2024-12-19",
+      "skuid": "SKU010",
+      "quantity": 129
+    },
+    {
+      "date": "2024-12-20",
+      "skuid": "SKU010",
+      "quantity": 126
+    },
+    {
+      "date": "2024-12-21",
+      "skuid": "SKU010",
+      "quantity": 46
+    },
+    {
+      "date": "2024-12-22",
+      "skuid": "SKU010",
+      "quantity": 69
+    },
+    {
+      "date": "2024-12-23",
+      "skuid": "SKU010",
+      "quantity": 99
+    },
+    {
+      "date": "2024-12-24",
+      "skuid": "SKU010",
+      "quantity": 115
+    },
+    {
+      "date": "2024-12-25",
+      "skuid": "SKU010",
+      "quantity": 134
+    },
+    {
+      "date": "2024-12-26",
+      "skuid": "SKU010",
+      "quantity": 73
+    },
+    {
+      "date": "2024-12-27",
+      "skuid": "SKU010",
+      "quantity": 118
+    },
+    {
+      "date": "2024-12-28",
+      "skuid": "SKU010",
+      "quantity": 67
+    },
+    {
+      "date": "2024-12-30",
+      "skuid": "SKU010",
+      "quantity": 95
+    },
+    {
+      "date": "2024-12-31",
+      "skuid": "SKU010",
+      "quantity": 131
+    },
+    {
+      "date": "2025-01-02",
+      "skuid": "SKU010",
+      "quantity": 97
+    },
+    {
+      "date": "2025-01-03",
+      "skuid": "SKU010",
+      "quantity": 133
+    },
+    {
+      "date": "2025-01-04",
+      "skuid": "SKU010",
+      "quantity": 61
+    },
+    {
+      "date": "2025-01-05",
+      "skuid": "SKU010",
+      "quantity": 49
+    },
+    {
+      "date": "2025-01-06",
+      "skuid": "SKU010",
+      "quantity": 55
+    },
+    {
+      "date": "2025-01-07",
+      "skuid": "SKU010",
+      "quantity": 160
+    },
+    {
+      "date": "2025-01-08",
+      "skuid": "SKU010",
+      "quantity": 114
+    },
+    {
+      "date": "2025-01-09",
+      "skuid": "SKU010",
+      "quantity": 113
+    },
+    {
+      "date": "2025-01-10",
+      "skuid": "SKU010",
+      "quantity": 112
+    },
+    {
+      "date": "2025-01-11",
+      "skuid": "SKU010",
+      "quantity": 120
+    },
+    {
+      "date": "2025-01-13",
+      "skuid": "SKU010",
+      "quantity": 204
+    },
+    {
+      "date": "2025-01-15",
+      "skuid": "SKU010",
+      "quantity": 81
+    },
+    {
+      "date": "2025-01-16",
+      "skuid": "SKU010",
+      "quantity": 201
+    },
+    {
+      "date": "2025-01-17",
+      "skuid": "SKU010",
+      "quantity": 171
+    },
+    {
+      "date": "2025-01-18",
+      "skuid": "SKU010",
+      "quantity": 99
+    },
+    {
+      "date": "2025-01-19",
+      "skuid": "SKU010",
+      "quantity": 68
+    },
+    {
+      "date": "2025-01-21",
+      "skuid": "SKU010",
+      "quantity": 124
+    },
+    {
+      "date": "2025-01-23",
+      "skuid": "SKU010",
+      "quantity": 202
+    },
+    {
+      "date": "2025-01-24",
+      "skuid": "SKU010",
+      "quantity": 170
+    },
+    {
+      "date": "2025-01-26",
+      "skuid": "SKU010",
+      "quantity": 50
+    },
+    {
+      "date": "2025-01-27",
+      "skuid": "SKU010",
+      "quantity": 209
+    },
+    {
+      "date": "2025-01-30",
+      "skuid": "SKU010",
+      "quantity": 167
+    },
+    {
+      "date": "2025-02-03",
+      "skuid": "SKU010",
+      "quantity": 124
+    },
+    {
+      "date": "2025-02-04",
+      "skuid": "SKU010",
+      "quantity": 221
+    },
+    {
+      "date": "2025-02-06",
+      "skuid": "SKU010",
+      "quantity": 206
+    },
+    {
+      "date": "2025-02-08",
+      "skuid": "SKU010",
+      "quantity": 106
+    },
+    {
+      "date": "2025-02-09",
+      "skuid": "SKU010",
+      "quantity": 91
+    },
+    {
+      "date": "2025-02-10",
+      "skuid": "SKU010",
+      "quantity": 161
+    },
+    {
+      "date": "2025-02-11",
+      "skuid": "SKU010",
+      "quantity": 189
+    },
+    {
+      "date": "2025-02-12",
+      "skuid": "SKU010",
+      "quantity": 209
+    },
+    {
+      "date": "2025-02-14",
+      "skuid": "SKU010",
+      "quantity": 198
+    },
+    {
+      "date": "2025-02-15",
+      "skuid": "SKU010",
+      "quantity": 66
+    },
+    {
+      "date": "2025-02-17",
+      "skuid": "SKU010",
+      "quantity": 183
+    },
+    {
+      "date": "2025-02-20",
+      "skuid": "SKU010",
+      "quantity": 82
+    },
+    {
+      "date": "2025-02-21",
+      "skuid": "SKU010",
+      "quantity": 137
+    },
+    {
+      "date": "2025-02-22",
+      "skuid": "SKU010",
+      "quantity": 69
+    },
+    {
+      "date": "2025-02-23",
+      "skuid": "SKU010",
+      "quantity": 58
+    },
+    {
+      "date": "2025-02-26",
+      "skuid": "SKU010",
+      "quantity": 154
+    },
+    {
+      "date": "2025-02-28",
+      "skuid": "SKU010",
+      "quantity": 104
+    },
+    {
+      "date": "2025-03-02",
+      "skuid": "SKU010",
+      "quantity": 125
+    },
+    {
+      "date": "2025-03-04",
+      "skuid": "SKU010",
+      "quantity": 221
+    },
+    {
+      "date": "2025-03-05",
+      "skuid": "SKU010",
+      "quantity": 228
+    },
+    {
+      "date": "2025-03-07",
+      "skuid": "SKU010",
+      "quantity": 82
+    },
+    {
+      "date": "2025-03-13",
+      "skuid": "SKU010",
+      "quantity": 204
+    },
+    {
+      "date": "2025-03-15",
+      "skuid": "SKU010",
+      "quantity": 143
+    },
+    {
+      "date": "2025-03-16",
+      "skuid": "SKU010",
+      "quantity": 126
+    },
+    {
+      "date": "2025-03-19",
+      "skuid": "SKU010",
+      "quantity": 136
+    },
+    {
+      "date": "2025-03-20",
+      "skuid": "SKU010",
+      "quantity": 242
+    },
+    {
+      "date": "2025-03-21",
+      "skuid": "SKU010",
+      "quantity": 156
+    },
+    {
+      "date": "2025-03-22",
+      "skuid": "SKU010",
+      "quantity": 106
+    },
+    {
+      "date": "2025-03-23",
+      "skuid": "SKU010",
+      "quantity": 115
+    },
+    {
+      "date": "2025-03-24",
+      "skuid": "SKU010",
+      "quantity": 126
+    },
+    {
+      "date": "2025-03-26",
+      "skuid": "SKU010",
+      "quantity": 141
+    },
+    {
+      "date": "2025-03-27",
+      "skuid": "SKU010",
+      "quantity": 245
+    },
+    {
+      "date": "2025-03-28",
+      "skuid": "SKU010",
+      "quantity": 215
+    },
+    {
+      "date": "2025-03-30",
+      "skuid": "SKU010",
+      "quantity": 85
+    },
+    {
+      "date": "2025-03-31",
+      "skuid": "SKU010",
+      "quantity": 236
+    }
+  ],
+  "inventory": [
+    {
+      "skuid": "SKU001",
+      "onhand": 38,
+      "onorder": 135
+    },
+    {
+      "skuid": "SKU002",
+      "onhand": 168,
+      "onorder": 63
+    },
+    {
+      "skuid": "SKU003",
+      "onhand": 213,
+      "onorder": 121
+    },
+    {
+      "skuid": "SKU004",
+      "onhand": 288,
+      "onorder": 48
+    },
+    {
+      "skuid": "SKU005",
+      "onhand": 26,
+      "onorder": 82
+    },
+    {
+      "skuid": "SKU006",
+      "onhand": 33,
+      "onorder": 11
+    },
+    {
+      "skuid": "SKU007",
+      "onhand": 191,
+      "onorder": 59
+    },
+    {
+      "skuid": "SKU008",
+      "onhand": 273,
+      "onorder": 20
+    },
+    {
+      "skuid": "SKU009",
+      "onhand": 203,
+      "onorder": 121
+    },
+    {
+      "skuid": "SKU010",
+      "onhand": 76,
+      "onorder": 75
+    }
+  ],
+  "metadata": {
+    "total_skus": 15,
+    "total_sales": 3442,
+    "date_range": "2024-01-01 to 2025-03-31"
+  }
+}

@@ -1,0 +1,21 @@
+id,name,cost,leadtime
+SKU001,Electronics Product 1,22.13,13
+SKU002,Home & Garden Product 2,78.62,8
+SKU003,Office Supplies Product 3,39.78,18
+SKU004,Electronics Product 4,23.49,11
+SKU005,Home & Garden Product 5,159.03,5
+SKU006,Office Supplies Product 6,71.67,25
+SKU007,Office Supplies Product 7,134.56,19
+SKU008,Office Supplies Product 8,94.28,5
+SKU009,Home & Garden Product 9,213.97,15
+SKU010,Automotive Product 10,59.31,15
+SKU011,Electronics Product 11,41.43,8
+SKU012,Automotive Product 12,256.54,24
+SKU013,Automotive Product 13,245.03,19
+SKU014,Office Supplies Product 14,50.58,17
+SKU015,Electronics Product 15,172.33,25
+SKU016,Office Supplies Product 16,267.35,16
+SKU017,Office Supplies Product 17,69.8,7
+SKU018,Electronics Product 18,203.46,14
+SKU019,Electronics Product 19,258.77,8
+SKU020,Healthcare Product 20,94.22,25

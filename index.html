@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Supply Chain Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>AI Supply Chain Optimizer</span>
+            </div>
+            <nav class="nav-tabs" id="navTabs">
+                <button class="nav-tab active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-tab" data-section="analytics">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </button>
+                <button class="nav-tab" data-section="reports">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </button>
+                <button class="nav-tab" data-section="chat">
+                    <i class="fas fa-comments"></i>
+                    <span>AI Chat</span>
+                </button>
+                <button class="nav-tab" data-section="upload">
+                    <i class="fas fa-upload"></i>
+                    <span>Upload Data</span>
+                </button>
+                <button class="nav-tab" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </button>
+            </nav>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <div class="main-container">
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="section active">
+            <div class="section-header">
+                <h1>Supply Chain Dashboard</h1>
+                <p>Real-time overview of your supply chain performance based on uploaded data</p>
+            </div>
+            
+            <!-- Data Upload Status Banner -->
+            <div class="upload-status-banner" id="uploadStatusBanner">
+                <div class="status-content">
+                    <div class="status-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <div class="status-text">
+                        <h4>Upload Your Data to Get Started</h4>
+                        <p>Upload SKUs, Sales, and Inventory CSV files to see real-time analysis</p>
+                    </div>
+                    <button class="btn btn--primary" onclick="showSection('upload')">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        Upload Data Now
+                    </button>
+                </div>
+                <div class="status-indicators">
+                    <div class="status-dot" id="skusStatusDot">
+                        <span>SKUs</span>
+                    </div>
+                    <div class="status-dot" id="salesStatusDot">
+                        <span>Sales</span>
+                    </div>
+                    <div class="status-dot" id="inventoryStatusDot">
+                        <span>Inventory</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <div class="kpi-value" id="fillRateValue">95.2%</div>
+                        <div class="kpi-label">Fill Rate</div>
+                        <div class="kpi-trend positive" id="fillRateTrend">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>From uploaded data</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon info">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <div class="kpi-value" id="daysInventoryValue">45</div>
+                        <div class="kpi-label">Days of Inventory</div>
+                        <div class="kpi-trend neutral" id="daysInventoryTrend">
+                            <i class="fas fa-sync"></i>
+                            <span>Live calculation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon warning">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <div class="kpi-value" id="inventoryValueKPI">$12,450</div>
+                        <div class="kpi-label">Total Inventory Value</div>
+                        <div class="kpi-trend positive" id="inventoryValueTrend">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Real-time value</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon primary">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <div class="kpi-value" id="totalSkusValue">3</div>
+                        <div class="kpi-label">Active SKUs</div>
+                        <div class="kpi-trend positive" id="totalSkusTrend">
+                            <i class="fas fa-database"></i>
+                            <span>From your uploads</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="btn btn--primary" onclick="showSection('upload')">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    Upload CSV Files
+                </button>
+                <button class="btn btn--secondary" onclick="showSection('analytics')">
+                    <i class="fas fa-chart-bar"></i>
+                    View Analytics
+                </button>
+                <button class="btn btn--outline" onclick="showSection('chat')">
+                    <i class="fas fa-robot"></i>
+                    Ask AI Assistant
+                </button>
+            </div>
+        </section>
+
+        <!-- Upload Data Section -->
+        <section id="upload-section" class="section">
+            <div class="section-header">
+                <h1>Upload Supply Chain Data</h1>
+                <p>Upload your CSV files to enable real-time analysis and AI insights</p>
+            </div>
+            
+            <!-- Format Guide -->
+            <div class="format-guide">
+                <h3><i class="fas fa-info-circle"></i> Required CSV Formats</h3>
+                <div class="format-examples">
+                    <div class="format-item">
+                        <h4>1. SKUs Master Data</h4>
+                        <code>id,name,cost,leadtime<br>SKU001,Electronics Product 1,33.13,15</code>
+                        <small>Product catalog with costs and lead times</small>
+                    </div>
+                    <div class="format-item">
+                        <h4>2. Sales History</h4>
+                        <code>date,skuid,quantity<br>2024-01-01,SKU001,96</code>
+                        <small>Historical sales transactions for forecasting</small>
+                    </div>
+                    <div class="format-item">
+                        <h4>3. Current Inventory</h4>
+                        <code>skuid,onhand,onorder<br>SKU001,38,135</code>
+                        <small>Current stock levels and pending orders</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Upload Areas -->
+            <div class="upload-grid">
+                <div class="upload-area" id="skus-upload-area" data-type="skus">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>SKU Master Data</h3>
+                    <p>Product information with costs and lead times</p>
+                    <div class="upload-text">
+                        <span>Click to upload or drag & drop your CSV file</span>
+                        <small>Required format: id,name,cost,leadtime</small>
+                    </div>
+                    <input type="file" accept=".csv" class="file-input" id="skus-file-input">
+                    <div class="upload-progress" id="skus-progress" style="display: none;">
+                        <div class="progress-bar"></div>
+                    </div>
+                </div>
+                
+                <div class="upload-area" id="sales-upload-area" data-type="sales">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Sales History</h3>
+                    <p>Historical sales data for accurate forecasting</p>
+                    <div class="upload-text">
+                        <span>Click to upload or drag & drop your CSV file</span>
+                        <small>Required format: date,skuid,quantity</small>
+                    </div>
+                    <input type="file" accept=".csv" class="file-input" id="sales-file-input">
+                    <div class="upload-progress" id="sales-progress" style="display: none;">
+                        <div class="progress-bar"></div>
+                    </div>
+                </div>
+                
+                <div class="upload-area" id="inventory-upload-area" data-type="inventory">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Current Inventory</h3>
+                    <p>On-hand and on-order quantities</p>
+                    <div class="upload-text">
+                        <span>Click to upload or drag & drop your CSV file</span>
+                        <small>Required format: skuid,onhand,onorder</small>
+                    </div>
+                    <input type="file" accept=".csv" class="file-input" id="inventory-file-input">
+                    <div class="upload-progress" id="inventory-progress" style="display: none;">
+                        <div class="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sample Data Download -->
+            <div class="sample-data">
+                <h3><i class="fas fa-download"></i> Need Sample Data?</h3>
+                <p>Download sample CSV files to test the system functionality</p>
+                <div class="sample-links">
+                    <a href="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/173dd7fd6c28ef2889508ac0ebd24d21/f8227d04-465a-4452-a213-830b7b69cc1b/d55abfb6.csv" target="_blank" class="btn btn--outline btn--sm">
+                        <i class="fas fa-download"></i>
+                        Sample SKUs CSV
+                    </a>
+                    <a href="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/173dd7fd6c28ef2889508ac0ebd24d21/f8227d04-465a-4452-a213-830b7b69cc1b/80ed801f.csv" target="_blank" class="btn btn--outline btn--sm">
+                        <i class="fas fa-download"></i>
+                        Sample Sales CSV
+                    </a>
+                    <a href="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/173dd7fd6c28ef2889508ac0ebd24d21/f8227d04-465a-4452-a213-830b7b69cc1b/2571a6a4.csv" target="_blank" class="btn btn--outline btn--sm">
+                        <i class="fas fa-download"></i>
+                        Sample Inventory CSV
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics-section" class="section">
+            <div class="section-header">
+                <h1>Analytics & Forecasting</h1>
+                <p>Demand forecasting and performance analysis from your uploaded data</p>
+            </div>
+            
+            <div class="analytics-grid">
+                <!-- Sales Forecast Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Sales Trend & Forecast</h3>
+                        <div class="chart-controls">
+                            <select class="form-control" id="forecastTimeRange">
+                                <option value="all">All Data</option>
+                                <option value="30">Last 30 Days</option>
+                                <option value="90">Last 90 Days</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper" style="position: relative; height: 400px;">
+                        <canvas id="forecastChart"></canvas>
+                    </div>
+                    <div class="chart-insights">
+                        <p id="forecastInsights">Upload sales data to see trend analysis and forecasting. The system will automatically generate predictions based on historical patterns.</p>
+                    </div>
+                </div>
+                
+                <!-- Inventory Levels Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Inventory Levels by SKU</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item">
+                                <span class="legend-color" style="background-color: #1FB8CD;"></span>
+                                On Hand
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-color" style="background-color: #FFC185;"></span>
+                                On Order
+                            </span>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper" style="position: relative; height: 350px;">
+                        <canvas id="inventoryChart"></canvas>
+                    </div>
+                    <div class="chart-insights">
+                        <p id="inventoryInsights">Current inventory positions for your products. Data updates automatically when you upload new inventory files.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports-section" class="section">
+            <div class="section-header">
+                <h1>Reports & Analysis</h1>
+                <p>Comprehensive supply chain reports generated from your uploaded data</p>
+            </div>
+            
+            <div class="reports-grid">
+                <!-- Key Performance Metrics -->
+                <div class="report-card">
+                    <h3><i class="fas fa-tachometer-alt"></i> Key Performance Metrics</h3>
+                    <div class="metrics-summary" id="reportMetrics">
+                        <div class="metric-item">
+                            <span class="metric-label">Fill Rate</span>
+                            <span class="metric-value" id="reportFillRate">95.2%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Days of Inventory</span>
+                            <span class="metric-value" id="reportDaysInventory">45</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Total Inventory Value</span>
+                            <span class="metric-value" id="reportInventoryValue">$12,450</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Forecast Accuracy</span>
+                            <span class="metric-value" id="reportForecastAccuracy">87.2%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Active Alerts -->
+                <div class="report-card">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Active Alerts & Recommendations</h3>
+                    <div class="alerts-list" id="activeAlerts">
+                        <div class="alert-item info">
+                            <i class="fas fa-info-circle"></i>
+                            <div class="alert-content">
+                                <div class="alert-title">Upload Data for Alerts</div>
+                                <div class="alert-text">Upload your CSV files to see real-time alerts and recommendations.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Detailed Inventory Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3><i class="fas fa-table"></i> Detailed Inventory Status</h3>
+                    <div class="table-actions">
+                        <button class="btn btn--outline btn--sm" onclick="refreshInventoryTable()">
+                            <i class="fas fa-sync"></i>
+                            Refresh
+                        </button>
+                        <button class="btn btn--primary btn--sm" onclick="downloadInventoryReport()">
+                            <i class="fas fa-download"></i>
+                            Export CSV
+                        </button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table" id="inventoryReportTable">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>SKU ID</th>
+                                <th>On Hand</th>
+                                <th>On Order</th>
+                                <th>Reorder Point</th>
+                                <th>Status</th>
+                                <th>Action Required</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <tr>
+                                <td colspan="7" class="no-data">
+                                    <i class="fas fa-upload"></i>
+                                    <span>Upload your data files to see detailed inventory analysis</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Chat Section -->
+        <section id="chat-section" class="section">
+            <div class="section-header">
+                <h1>AI Supply Chain Assistant</h1>
+                <p>Get intelligent insights and answers about your supply chain data</p>
+            </div>
+            
+            <!-- Chat Quick Actions -->
+            <div class="chat-suggestions">
+                <h4><i class="fas fa-lightbulb"></i> Quick Questions:</h4>
+                <div class="suggestion-chips">
+                    <button class="suggestion-chip" onclick="askQuestion('What are my top selling products?')">
+                        <i class="fas fa-chart-line"></i>
+                        Top selling products
+                    </button>
+                    <button class="suggestion-chip" onclick="askQuestion('Which items need reordering?')">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Items needing reorder
+                    </button>
+                    <button class="suggestion-chip" onclick="askQuestion('Show me sales trends')">
+                        <i class="fas fa-trending-up"></i>
+                        Sales trends analysis
+                    </button>
+                    <button class="suggestion-chip" onclick="askQuestion('What is my inventory value?')">
+                        <i class="fas fa-dollar-sign"></i>
+                        Total inventory value
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Chat Container -->
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be dynamically added here -->
+                </div>
+                <div class="chat-input-container">
+                    <div class="chat-input">
+                        <input type="text" class="form-control" placeholder="Ask me anything about your supply chain data..." id="chatInput">
+                        <button class="btn btn--primary" id="sendChatButton">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings-section" class="section">
+            <div class="section-header">
+                <h1>Settings & Preferences</h1>
+                <p>Manage your profile and application preferences</p>
+            </div>
+            
+            <div class="settings-grid">
+                <!-- User Profile -->
+                <div class="settings-card">
+                    <h3><i class="fas fa-user"></i> User Profile</h3>
+                    <div class="profile-info">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-details">
+                            <div class="profile-name">Supply Chain Manager</div>
+                            <div class="profile-email">manager@company.com</div>
+                            <div class="profile-role">Supply Chain Analyst</div>
+                            <div class="profile-status">Active</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Application Settings */
+                <div class="settings-card">
+                    <h3><i class="fas fa-cog"></i> Application Settings</h3>
+                    <div class="settings-list">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">Dark Mode Theme</div>
+                                <div class="setting-description">Switch to dark theme for better viewing experience</div>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="darkModeToggle">
+                                <label for="darkModeToggle" class="toggle-slider"></label>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">Real-time Notifications</div>
+                                <div class="setting-description">Receive alerts for critical supply chain issues</div>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="notificationsToggle" checked>
+                                <label for="notificationsToggle" class="toggle-slider"></label>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">Auto-refresh Data</div>
+                                <div class="setting-description">Automatically refresh data every 5 minutes</div>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="autoRefreshToggle">
+                                <label for="autoRefreshToggle" class="toggle-slider"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Data Management -->
+                <div class="settings-card">
+                    <h3><i class="fas fa-database"></i> Data Management</h3>
+                    <div class="data-stats-grid">
+                        <div class="data-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="settingsSkuCount">0</div>
+                                <div class="stat-label">SKUs Uploaded</div>
+                            </div>
+                        </div>
+                        <div class="data-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="settingsSalesCount">0</div>
+                                <div class="stat-label">Sales Records</div>
+                            </div>
+                        </div>
+                        <div class="data-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-warehouse"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="settingsInventoryCount">0</div>
+                                <div class="stat-label">Inventory Items</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="data-actions">
+                        <button class="btn btn--outline" onclick="showSection('upload')">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            Upload New Data
+                        </button>
+                        <button class="btn btn--secondary" onclick="clearAllData()">
+                            <i class="fas fa-trash"></i>
+                            Clear All Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
